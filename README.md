@@ -1,5 +1,15 @@
 # Ghost Codex Inspect
 
+## 本机 macOS 构建
+
+在仓库根目录运行 `flutter build macos`。若本机外层沙箱阻止 SwiftPM 启动清单子沙箱，用 Home Repo 的共用脚本包裹原构建命令，例如：
+
+```sh
+bash "/path/to/HomeRepo/scripts/with-flutter-xcode.sh" flutter build macos
+```
+
+把示例中的脚本路径换成实际路径。沿用原命令的 Flutter SDK 和参数；如果平时用 SDK 的绝对路径，就把示例中的 `flutter` 换成该路径。兼容入口通过本次命令的 `PATH` 传给构建进程。
+
 ## 远程访问
 
 在“中转台”开启“允许远程访问”后，服务监听 `0.0.0.0`，覆盖所有 IPv4 网卡。关闭时只监听 `127.0.0.1`。
